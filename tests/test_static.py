@@ -369,6 +369,7 @@ class StaticRepoTests(unittest.TestCase):
         maintainer = (ROOT / 'docs' / 'maintainer-workflow.md').read_text()
         self.assertIn('Run compatibility validation for the affected manager release/ref', script)
         self.assertIn('validated compatible', script)
+        self.assertIn('[public compatibility evidence](../../docs/compatibility.md)', script)
         self.assertIn('A pushed review branch without an open PR still means upstream drift exists', maintainer)
 
     def test_upstream_watch_separates_read_only_collection_from_write_publication(self):

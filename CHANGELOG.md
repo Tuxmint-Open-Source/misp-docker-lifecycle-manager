@@ -13,6 +13,7 @@ This project follows [Semantic Versioning](https://semver.org/) for the installe
 
 ### Changed
 
+- Preserve the public compatibility-evidence link in generated upstream review reports so deterministic documentation builds and reviewer navigation remain intact.
 - Detect the official integrated-core versus separated-NGINX front-end contract, generate only its matching published-port variables, retain upstream health checks for the separated layout, and fail closed on ambiguous, mixed, or upstream/`.env`-mismatched contracts before rewriting Compose configuration or accepting backups.
 - Track the separated upstream NGINX configuration tree so front-end, TLS, and real-IP behavior changes trigger review.
 - Update the grouped CodeQL Actions from `v4.37.3` through `v4.38.2` at verified immutable SHAs and document the reviewed Dependabot maintenance workflow.
