@@ -11,15 +11,15 @@ Validation status: **review required / not validated**
 ## Lifecycle-manager context
 
 - `VERSION` value: `1.4.1`
-- Source commit at detection time: `8b1e7acfc78ae09581915edfcd7dc2822b35d752`
+- Source commit at detection time: `37e4ddceeca04a55b82f2447b7a403938263cf90`
 
 ## Upstream
 
 - Repository: `https://github.com/MISP/misp-docker.git`
 - Ref: `master`
-- Previous reviewed commit: `9bf1372d76d82e08fc4ca121cb47a3913e7cbf53`
-- Current commit: `96e164e86d3ef1dd36797fc074b9e7e5544b3087`
-- Compare: https://github.com/MISP/misp-docker/compare/9bf1372d76d82e08fc4ca121cb47a3913e7cbf53...96e164e86d3ef1dd36797fc074b9e7e5544b3087
+- Previous reviewed commit: `96e164e86d3ef1dd36797fc074b9e7e5544b3087`
+- Current commit: `79320dd70f6e3e3de5c3ebd80d5211a4caef622d`
+- Compare: https://github.com/MISP/misp-docker/compare/96e164e86d3ef1dd36797fc074b9e7e5544b3087...79320dd70f6e3e3de5c3ebd80d5211a4caef622d
 
 ## Detected changes
 
@@ -28,47 +28,46 @@ Validation status: **review required / not validated**
 - **Class C** — Watched file changed: `template.env`
 - **Class B** — Watched file changed: `docker-compose.yml`
 - **Class B** — Watched file changed: `core/files/entrypoint.sh`
-- **Class B** — Watched file changed: `core/files/entrypoint_nginx.sh`
 - **Class B** — Watched file changed: `core/files/configure_misp.sh`
 - **Class B** — Watched file changed: `core/files/utilities.sh`
-- **Class B** — Watched configuration tree changed: `core/files/etc/misp-docker/initialisation.envars.json`, `core/files/etc/misp-docker/minimum_config.defaults.json`
-- **Class B** — Watched configuration tree changed: `core/files/etc/supervisor/conf.d/10-supervisor.conf`
-- **Class B** — Watched configuration tree changed: `core/files/etc/nginx/.`, `core/files/etc/nginx/includes/misp`, `core/files/etc/nginx/sites-available/misp443`, `core/files/etc/nginx/sites-available/misp80`, `core/files/etc/nginx/sites-available/php-fpm-status`
-- **Class B** — Watched configuration tree changed: `nginx/files/.`, `nginx/files/00-misp.envsh`, `nginx/files/01-listen.sh`, `nginx/files/02-real-ip.sh`, `nginx/files/03-conditional-headers.sh`, `nginx/files/04-ssl.sh`, `nginx/files/misp.conf`, `nginx/files/status.conf`
-- **Class B** — Compose service definitions changed: `misp-core`, `misp-nginx`
+- **Class B** — Watched configuration tree changed: `core/files/etc/misp-docker/minimum_config.defaults.json`, `core/files/etc/misp-docker/minimum_config.envars.json`, `core/files/etc/misp-docker/proxy.envars.json`, `core/files/etc/misp-docker/s3.defaults.json`, `core/files/etc/misp-docker/s3.envars.json`
+- **Class B** — Watched configuration tree changed: `core/files/etc/supervisor/conf.d/10-supervisor.conf`, `core/files/etc/supervisor/conf.d/10-supervisor.conf.kubernetes`, `core/files/etc/supervisor/conf.d/40-stunnel.conf`, `core/files/etc/supervisor/conf.d/50-workers.conf`, `core/files/etc/supervisor/conf.d/50-workers.conf.kubernetes`, `core/files/etc/supervisor/supervisord.conf`
+- **Class B** — Watched configuration tree changed: `nginx/files/01-listen.sh`, `nginx/files/04-ssl.sh`
+- **Class B** — Watched configuration tree changed: `guard/files/entrypoint.sh`
+- **Class B** — Compose service definitions changed: `db`, `mail`, `misp-core`, `misp-core-init`, `misp-guard`, `misp-modules`, `redis`
 - **Class B** — Compose interpolation-key inventory changed.
 - **Class B** — Compose interpolation required/default operator contract changed.
 - **Class C** — `template.env` active/commented key inventory changed.
-- **Class C** — Operator guidance changed: `Authentication`, `Getting Started`, `Production`, `Versioning`
+- **Class C** — Operator guidance changed: `Authentication`, `Getting Started`, `Production`
 
 ## Component tags
 
 | Component | Previous | Current |
 |---|---:|---:|
-| `CORE_TAG` | `v2.5.45` | `v2.5.48` |
-| `MODULES_TAG` | `v3.0.9` | `v3.0.10` |
-| `GUARD_TAG` | `v1.2` | `v1.2` |
+| `CORE_TAG` | `v2.5.48` | `v3.0.0` |
+| `MODULES_TAG` | `v3.0.10` | `v3.1.7` |
+| `GUARD_TAG` | `v1.2` | `v1.4.1` |
 
 ## Latest official component releases
 
 | Component | Official Docker default | Latest official release | Adopted by Docker default? |
 |---|---:|---:|---|
-| `CORE_TAG` | `v2.5.48` | `v2.5.48` | yes |
-| `MODULES_TAG` | `v3.0.10` | `v3.0.10` | yes |
-| `GUARD_TAG` | `v1.2` | `v1.3` | no — review before validation |
+| `CORE_TAG` | `v3.0.0` | `v3.0.0` | yes |
+| `MODULES_TAG` | `v3.1.7` | `v3.1.7` | yes |
+| `GUARD_TAG` | `v1.4.1` | `v1.4.1` | yes |
 
 A component release that is not yet adopted by official MISP Docker is a review signal, not an instruction to validate or support a speculative combination.
 
 ## Structured deltas
 
-- Compose services added: `misp-nginx`
+- Compose services added: `misp-core-init`
 - Compose services removed: none
-- Compose interpolation keys added: `AUTH_ENFORCED`, `FASTCGI_LISTEN`, `FASTCGI_LISTEN_STATUS`, `NGINX_CONTENT_SECURITY_POLICY`, `NGINX_HSTS_MAX_AGE`, `NGINX_HTTPS_PORT`, `NGINX_HTTP_PORT`, `NGINX_X_FRAME_OPTIONS`, `PHP_LISTEN_FPM`
-- Compose interpolation keys removed: `CONTENT_SECURITY_POLICY`, `CORE_HTTPS_PORT`, `CORE_HTTP_PORT`, `DISABLE_SSL_REDIRECT`, `FASTCGI_STATUS_LISTEN`, `HSTS_MAX_AGE`, `X_FRAME_OPTIONS`
-- Active template.env keys added: none
+- Compose interpolation keys added: `AAD_AUTH_PROPERTY_NAME`, `BACKGROUND_JOBS_REDIS_DATABASE`, `BACKGROUND_JOBS_REDIS_NAMESPACE`, `GUARD_PASSWORD`, `GUARD_USER`, `MISP_REDIS_DATABASE`, `OIDC_UPDATE_USER_ROLE`, `PHP_REDIS_SESSION_PREFIX`, `S3_REGION`, `ZEROMQ_REDIS_DATABASE`
+- Compose interpolation keys removed: `CORE_FLAVOR`, `MODULES_FLAVOR`, `PHP_SESSION_COOKIE_SECURE`
+- Active template.env keys added: `PYPI_SETUPTOOLS_VERSION`, `PYPI_SUPERVISOR_VERSION`
 - Active template.env keys removed: none
-- Commented template.env keys added: `AUTH_ENFORCED`, `FASTCGI_LISTEN_STATUS`, `NGINX_CONTENT_SECURITY_POLICY`, `NGINX_HSTS_MAX_AGE`, `NGINX_HTTPS_PORT`, `NGINX_HTTP_PORT`, `NGINX_X_FRAME_OPTIONS`
-- Commented template.env keys removed: `CONTENT_SECURITY_POLICY`, `CORE_HTTPS_PORT`, `CORE_HTTP_PORT`, `DISABLE_SSL_REDIRECT`, `FASTCGI_STATUS_LISTEN`, `HSTS_MAX_AGE`, `X_FRAME_OPTIONS`
+- Commented template.env keys added: `AAD_AUTH_PROPERTY_NAME`, `BACKGROUND_JOBS_REDIS_DATABASE`, `BACKGROUND_JOBS_REDIS_NAMESPACE`, `GUARD_PASSWORD`, `GUARD_USER`, `MISP_REDIS_DATABASE`, `OIDC_UPDATE_USER_ROLE`, `PHP_REDIS_SESSION_PREFIX`, `S3_REGION`, `ZEROMQ_REDIS_DATABASE`
+- Commented template.env keys removed: `CORE_FLAVOR`, `MODULES_FLAVOR`, `PHP_SESSION_COOKIE_SECURE`, `PYPI_SETUPTOOLS_VERSION`, `PYPI_SUPERVISOR_VERSION`
 
 ## Classification
 
