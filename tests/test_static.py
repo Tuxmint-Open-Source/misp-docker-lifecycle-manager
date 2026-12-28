@@ -1333,8 +1333,8 @@ class StaticRepoTests(unittest.TestCase):
         self.assertIn('queries: security-extended', codeql)
         self.assertIn('security-events: write', codeql)
         self.assertIn('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', codeql)
-        self.assertIn('github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3', codeql)
-        self.assertIn('github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3', codeql)
+        self.assertIn('github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c', codeql)
+        self.assertIn('github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c', codeql)
         self.assertIn('github/codeql-action@v4', codeql)
         self.assertNotIn('@v3', codeql)
 
